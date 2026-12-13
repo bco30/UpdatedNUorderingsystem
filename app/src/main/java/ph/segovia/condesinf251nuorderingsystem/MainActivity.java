@@ -20,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
         EditText edtUsername = findViewById(R.id.edtUsername);
         EditText edtPassword = findViewById(R.id.edtPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
+        Button btnGoRegister = findViewById(R.id.btnGoRegister);
 
         btnLogin.setOnClickListener(v -> {
             String username = edtUsername.getText().toString().trim();
@@ -34,6 +35,11 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(MainActivity.this, "Invalid username or password!", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        btnGoRegister.setOnClickListener(v -> {
+            Intent regIntent = new Intent(MainActivity.this, RegistrationActivity.class);
+            startActivity(regIntent);
         });
     }
 }
